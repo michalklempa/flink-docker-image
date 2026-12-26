@@ -1,0 +1,9 @@
+# Shared pre-commit config for subprojects. Installed by ./install-hooks.sh.
+repos:
+  - repo: https://github.com/executablebooks/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        additional_dependencies:
+          - mdformat-gfm
+          - mdformat-frontmatter
