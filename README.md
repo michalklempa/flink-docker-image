@@ -53,15 +53,9 @@ The operator's `mode: standalone` does not work: it passes arguments that only t
 ## Optional jars
 
 Flink loads `lib/` and `plugins/`. It does not load the jars in `opt/` of the distribution, so they are not in this image.
-`1.18/optional-jars/` adds the ones you need where Flink loads them: `download.sh` lists them all, uncomment your lines (S3 is on as an
-example). Maven downloads the exact versions and checks them, and the Docker build only copies them.
+`1.18/optional-jars/Dockerfile` adds the ones you need where Flink loads them. It lists all of them, uncomment your lines (S3 is on as
+an example). The build downloads the distribution, checks its signature and copies only your jars out of it.
 
 ```bash
-sdk env
-cd 1.18/optional-jars
-./download.sh
-docker build -t my-flink .
+docker build -t my-flink 1.18/optional-jars
 ```
-
-The jars have the same contents as those in the distribution, but not the same checksums, because Apache builds the source twice, once
-for Maven Central and once for the distribution.
