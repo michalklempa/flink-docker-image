@@ -9,10 +9,11 @@ One directory per Flink version, each with its own plain `Dockerfile`:
 | --------- | ------ | ---------------- | ------------------ |
 | `1.18/`   | 1.18.1 | 11 (default), 17 | Debian 13 (trixie) |
 
-| Tag                       | Java                                   |
-| ------------------------- | -------------------------------------- |
-| `1.18.1`, `1.18.1-java11` | 11, recommended by Flink               |
-| `1.18.1-java17`           | 17, experimental support in Flink 1.18 |
+| Tag                         | Image                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------- |
+| `1.18.1-java11.0.33.1_1-01` | exactly this Flink, [Temurin](https://hub.docker.com/_/eclipse-temurin) and revision of this image, never changes |
+| `1.18.1-java11`, `1.18.1`   | the newest Java 11, recommended by Flink                                                |
+| `1.18.1-java17`             | the newest Java 17, experimental support in Flink 1.18                                  |
 
 ```bash
 docker build -t michalklempa/flink:1.18.1 1.18
@@ -59,3 +60,11 @@ an example). The build downloads the distribution, checks its signature and copi
 ```bash
 docker build -t my-flink 1.18/optional-jars
 ```
+
+## Releasing
+
+`1.18/java11.env` and `1.18/java17.env` hold the versions of the images: Flink, Java (the tag of the `eclipse-temurin` image without
+`-jre`) and our own revision. The revision starts at `01`, raise it to release a fix of this repository or newer Debian packages.
+
+GitHub Actions builds and tests all images on every push to `main`. It publishes an image to Docker Hub when its version is not there yet,
+so published versions never change. The repository needs the secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
