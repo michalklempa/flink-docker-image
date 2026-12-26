@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        directory: ['1.18']
+        directory: ['1.18', '1.19', '1.20']
         java: [java11, java17]
 
     steps:
@@ -32,7 +32,6 @@ jobs:
         {
           echo "FLINK_VERSION=$FLINK_VERSION"
           echo "JAVA_VERSION=$JAVA_VERSION"
-          echo "SHORT_TAGS=$SHORT_TAGS"
           echo "TAG=$FLINK_VERSION-java$JAVA_VERSION-$REVISION"
         } | tee -a "$GITHUB_ENV"
 
@@ -63,7 +62,4 @@ jobs:
           echo "$IMAGE:$TAG is already published, raise REVISION to publish a change"
           exit 0
         fi
-        for t in "$TAG" $SHORT_TAGS; do
-          docker tag "$IMAGE:$TAG" "$IMAGE:$t"
-          docker push "$IMAGE:$t"
-        done
+        docker push "$IMAGE:$TAG"

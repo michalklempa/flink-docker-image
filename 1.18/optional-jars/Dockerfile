@@ -18,7 +18,7 @@ RUN set -eu; \
   tar -xf /tmp/flink.tgz --strip-components=1; \
   rm /tmp/flink.tgz
 
-FROM michalklempa/flink:1.18.1
+FROM michalklempa/flink:1.18.1-java11.0.33.1_1-02
 
 # File systems, each one needs its own directory in plugins/
 COPY --from=flink --chown=9999:9999 /opt/flink/opt/flink-s3-fs-hadoop-1.18.1.jar plugins/s3-fs-hadoop/

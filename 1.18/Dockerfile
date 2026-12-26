@@ -27,12 +27,14 @@ RUN sed -i \
 RUN rm -r opt && mkdir opt
 
 FROM debian:trixie-slim
+# perl and sqlite are removed: Flink does not use them, and Debian has no fixes for their known vulnerabilities
 # jemalloc: with glibc malloc, the memory of long running TaskManagers with RocksDB keeps growing
 RUN apt-get update \
   && apt-get install -y --no-install-recommends libjemalloc2 \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --system --gid 9999 flink \
-  && useradd --system --uid 9999 --gid flink --home-dir /opt/flink flink
+  && useradd --system --uid 9999 --gid flink --home-dir /opt/flink flink \
+  && dpkg --purge --force-depends --force-remove-essential perl-base libsqlite3-0
 ENV LD_PRELOAD=libjemalloc.so.2 \
     JAVA_HOME=/opt/java/openjdk \
     FLINK_HOME=/opt/flink \
