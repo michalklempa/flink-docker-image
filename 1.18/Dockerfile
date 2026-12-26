@@ -23,6 +23,8 @@ RUN set -eu; \
 RUN sed -i \
   -e 's/^\(rest.address\|rest.bind-address\|jobmanager.bind-host\|taskmanager.bind-host\): localhost/\1: 0.0.0.0/' \
   -e '/^taskmanager.host: localhost/d' conf/flink-conf.yaml
+# Flink loads nothing from opt/, optional-jars/ adds single jars where they are loaded. Scripts expect the directory to exist
+RUN rm -r opt && mkdir opt
 
 FROM debian:trixie-slim
 # jemalloc: with glibc malloc, the memory of long running TaskManagers with RocksDB keeps growing
