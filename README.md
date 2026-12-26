@@ -68,3 +68,7 @@ docker build -t my-flink 1.18/optional-jars
 
 GitHub Actions builds and tests all images on every push to `main`. It publishes an image to Docker Hub when its version is not there yet,
 so published versions never change. The repository needs the secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+
+## License
+
+[Apache License 2.0](LICENSE)
