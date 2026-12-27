@@ -1,11 +1,17 @@
 name: Docker Build and Push
 
-# Builds and tests every image on each push to main. An image is published when
-# its version file has a version that is not on Docker Hub yet.
+# Builds and tests every image on a push to main that changes one of the files
+# below. An image is published when its version file has a version that is not on
+# Docker Hub yet.
 on:
   push:
     branches:
       - main
+    paths:
+      - '1.*/**'
+      - '!1.*/optional-jars/**'
+      - test.sh
+      - .github/workflows/docker-build-and-push.yml
 
 permissions:
   contents: read

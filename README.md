@@ -91,7 +91,7 @@ A new Flink version also needs its release manager's key in both Dockerfiles (`F
 `java11.env` and `java17.env` of each version hold the versions of the images: Flink, Java (the tag of the `eclipse-temurin` image without
 `-jre`) and our own revision. The revision starts at `01`, raise it to release a fix of this repository or newer Debian packages.
 
-GitHub Actions builds and tests all images on every push to `main`. It publishes an image to Docker Hub when its version is not there yet,
+GitHub Actions builds and tests all images on every push to `main` that changes the images or their test. It publishes an image to Docker Hub when its version is not there yet,
 so published versions never change. The repository needs the secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
 
 ## License
