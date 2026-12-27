@@ -36,8 +36,7 @@ docker build -t my-flink:java17 --build-arg JAVA_VERSION=17 1.20
 - **No perl and sqlite.** Flink does not use them, and Debian has no fixes for their known vulnerabilities. To install packages on top of
   this image, run `apt-get update && apt-get install -y --fix-broken` first, it brings sqlite back.
 - **Never root.** The image runs as uid 9999, so it needs no `gosu`.
-- **No configuration through environment variables** (`FLINK_PROPERTIES`, `ENABLE_BUILT_IN_PLUGINS`, ...). Use `-D` options or mount `conf/`.
-  The file is `flink-conf.yaml` in 1.18 and `config.yaml` (nested YAML) since 1.19.
+- **No configuration through environment variables** (`FLINK_PROPERTIES`, `ENABLE_BUILT_IN_PLUGINS`, ...). You supply it, see below.
 - jemalloc is on by default, turn it off with `-e LD_PRELOAD=`.
 
 ## Commands
@@ -48,6 +47,18 @@ docker build -t my-flink:java17 --build-arg JAVA_VERSION=17 1.20
 | JobManager (one job)         | `standalone-job.sh start-foreground --job-classname <class> -D ...` |
 | TaskManager                  | `taskmanager.sh start-foreground -D jobmanager.rpc.address=<host>`  |
 | History server               | `historyserver.sh start-foreground`                                 |
+
+## Configuration
+
+The image never changes its configuration when it starts. On Kubernetes, the operator mounts it from a ConfigMap. With plain Docker it is up
+to you: pass `-D` options as above, or mount your own file over the default one:
+
+```bash
+docker run -v ./config.yaml:/opt/flink/conf/config.yaml:ro <image> jobmanager.sh start-foreground
+```
+
+The file is `config.yaml` since 1.19 and `flink-conf.yaml` in 1.18. Yours replaces the default completely, so it needs at least
+`jobmanager.rpc.address`, and the memory sizes `jobmanager.memory.process.size` and `taskmanager.memory.process.size`.
 
 ## Flink Kubernetes Operator
 
